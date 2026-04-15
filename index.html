@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Comfy Way Store — Wear the Feeling</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --sand: #E8DDD0;
+      --warm-brown: #8B6F5E;
+      --deep: #2A1F1A;
+      --accent: #C4956A;
+      --accent-light: #E8C4A0;
+      --white: #FEFCF9;
+      --text-muted: #7A6B60;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139,111,94,0.12);
+      animation: fadeDown 0.8s ease both;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--deep);
+    }
+    .nav-logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--deep); color: var(--cream);
+      border: none; cursor: pointer;
+      padding: 0.65rem 1.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+      animation: fadeLeft 1s 0.3s ease both;
+    }
+    .hero-tag {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--accent);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--deep);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 1rem; line-height: 1.75;
+      color: var(--text-muted); max-width: 380px;
+      margin-bottom: 2.8rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--deep); color: var(--cream);
+      padding: 1rem 2.2rem; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--deep);
+      padding: 1rem 2.2rem; border: 1.5px solid var(--deep); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: var(--sand);
+      animation: fadeRight 1s 0.3s ease both;
+    }
+    .hero-image-grid {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+    }
+    .hero-img-block {
+      overflow: hidden; position: relative;
+    }
+    .hero-img-block:first-child {
+      grid-row: 1 / 3;
+      background: linear-gradient(160deg, #C4956A 0%, #8B6F5E 60%, #2A1F1A 100%);
+    }
+    .hero-img-block:nth-child(2) {
+      background: linear-gradient(135deg, #E8DDD0 0%, #C4956A 100%);
+    }
+    .hero-img-block:nth-child(3) {
+      background: linear-gradient(135deg, #2A1F1A 0%, #8B6F5E 100%);
+    }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.5rem;
+    }
+    .img-icon {
+      font-size: 3rem; opacity: 0.4;
+    }
+    .img-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; opacity: 0.5; color: var(--cream);
+      font-style: italic;
+    }
+    .hero-badge {
+      position: absolute; bottom: 2rem; right: 2rem;
+      background: var(--white); padding: 1rem 1.5rem;
+      border-left: 3px solid var(--accent);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .hero-badge-text {
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--deep); color: var(--cream);
+      padding: 1rem 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 0 2.5rem;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-dot { color: var(--accent); font-size: 1.2rem; }
+
+    /* ── CATEGORIES ── */
+    .section { padding: 6rem 5rem; }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-tag {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .cat-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .cat-card:hover { transform: translateY(-8px); }
+    .cat-card:hover .cat-overlay { opacity: 1; }
+    .cat-card:hover .cat-img { transform: scale(1.05); }
+    .cat-img {
+      width: 100%; height: 100%;
+      transition: transform 0.6s ease;
+    }
+    .cat-card:nth-child(1) .cat-img {
+      background: linear-gradient(160deg, #E8C4A0 0%, #C4956A 50%, #8B6F5E 100%);
+    }
+    .cat-card:nth-child(2) .cat-img {
+      background: linear-gradient(160deg, #2A1F1A 0%, #8B6F5E 60%, #C4956A 100%);
+    }
+    .cat-card:nth-child(3) .cat-img {
+      background: linear-gradient(160deg, #8B6F5E 0%, #E8DDD0 60%, #C4956A 100%);
+    }
+    .cat-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; opacity: 0.3;
+    }
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: rgba(42,31,26,0.55);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .cat-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(0deg, rgba(42,31,26,0.85) 0%, transparent 100%);
+    }
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--white);
+    }
+    .cat-count {
+      font-size: 0.75rem; color: var(--accent-light);
+      letter-spacing: 0.1em;
+    }
+    .cat-btn {
+      background: var(--accent); color: var(--white);
+      border: none; cursor: pointer;
+      padding: 0.6rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .cat-btn:hover { background: var(--cream); color: var(--deep); }
+
+    /* ── FEATURED ── */
+    .featured-section {
+      background: var(--sand);
+      padding: 6rem 5rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .product-card {
+      background: var(--white);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(42,31,26,0.12); }
+    .product-card:hover .product-quick { opacity: 1; transform: translateY(0); }
+    .product-img {
+      height: 260px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative; overflow: hidden;
+    }
+    .product-card:nth-child(1) .product-img { background: linear-gradient(135deg, #E8C4A0, #C4956A); }
+    .product-card:nth-child(2) .product-img { background: linear-gradient(135deg, #2A1F1A, #8B6F5E); }
+    .product-card:nth-child(3) .product-img { background: linear-gradient(135deg, #C4956A, #E8DDD0); }
+    .product-card:nth-child(4) .product-img { background: linear-gradient(135deg, #8B6F5E, #2A1F1A); }
+    .product-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--accent); color: var(--white);
+      font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+    }
+    .product-quick {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--deep); color: var(--cream);
+      text-align: center; padding: 0.75rem;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.3s; cursor: pointer; border: none;
+    }
+    .product-quick:hover { background: var(--accent); }
+    .product-info { padding: 1.2rem; }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .product-cat {
+      font-size: 0.72rem; color: var(--text-muted);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .product-price {
+      font-size: 1rem; font-weight: 500; color: var(--accent);
+    }
+    .product-price s { color: var(--text-muted); font-size: 0.85rem; margin-right: 0.5rem; }
+
+    /* ── WHY US ── */
+    .why-section { padding: 6rem 5rem; }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 5rem; align-items: center;
+    }
+    .why-visual {
+      position: relative; aspect-ratio: 1;
+    }
+    .why-visual-bg {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--sand) 0%, var(--accent-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem;
+    }
+    .why-stat-card {
+      position: absolute; background: var(--white);
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 24px rgba(42,31,26,0.1);
+    }
+    .why-stat-card:nth-child(2) { top: -1.5rem; right: -1.5rem; }
+    .why-stat-card:nth-child(3) { bottom: -1.5rem; left: -1.5rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .why-features { display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem; }
+    .why-feature { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .why-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .why-feat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .why-feat-desc { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--deep); padding: 6rem 5rem;
+    }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials .section-tag { color: var(--accent-light); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2rem;
+      transition: background 0.3s;
+    }
+    .review-card:hover { background: rgba(255,255,255,0.08); }
+    .review-stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; }
+    .review-text {
+      font-size: 0.92rem; line-height: 1.75;
+      color: rgba(245,240,232,0.8);
+      font-style: italic; margin-bottom: 1.5rem;
+    }
+    .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--warm-brown);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .reviewer-name { font-size: 0.85rem; font-weight: 500; color: var(--cream); }
+    .reviewer-loc { font-size: 0.72rem; color: rgba(245,240,232,0.45); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 6rem 5rem;
+      background: var(--sand);
+      text-align: center;
+    }
+    .newsletter-inner { max-width: 560px; margin: 0 auto; }
+    .newsletter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900; margin-bottom: 1rem;
+    }
+    .newsletter-sub {
+      font-size: 0.95rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 2rem;
+    }
+    .newsletter-form {
+      display: flex; gap: 0;
+      max-width: 440px; margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1; padding: 1rem 1.2rem;
+      border: 1.5px solid var(--warm-brown);
+      border-right: none;
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--deep);
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: var(--text-muted); }
+    .newsletter-input:focus { border-color: var(--accent); }
+    .newsletter-btn {
+      background: var(--deep); color: var(--cream);
+      border: none; cursor: pointer;
+      padding: 1rem 1.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.25s;
+    }
+    .newsletter-btn:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); color: var(--cream);
+      padding: 4rem 5rem 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; margin-bottom: 1rem;
+    }
+    .footer-brand-name span { color: var(--accent); font-style: italic; }
+    .footer-brand-desc {
+      font-size: 0.85rem; line-height: 1.75;
+      color: rgba(245,240,232,0.55); margin-bottom: 1.5rem;
+    }
+    .footer-social { display: flex; gap: 0.8rem; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-btn:hover { border-color: var(--accent); background: var(--accent); }
+    .footer-col-title {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a {
+      text-decoration: none; font-size: 0.85rem;
+      color: rgba(245,240,232,0.6); transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(245,240,232,0.35); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+    /* Scroll animations */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 50vh; }
+      .hero-left { padding: 3rem 2rem; }
+      .categories-grid { grid-template-columns: 1fr 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .section { padding: 4rem 2rem; }
+      .featured-section { padding: 4rem 2rem; }
+      .why-section { padding: 4rem 2rem; }
+      .testimonials { padding: 4rem 2rem; }
+      .newsletter { padding: 4rem 2rem; }
+      footer { padding: 3rem 2rem 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .categories-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-input { border-right: 1.5px solid var(--warm-brown); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Comfy<span>Way</span>.store</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Shop</a></li>
+    <li><a href="#featured">New Arrivals</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">New Collection 2025</div>
+    <h1 class="hero-title">
+      Wear the<br/><em>Comfort</em><br/>You Deserve
+    </h1>
+    <p class="hero-desc">
+      Timeless clothing crafted for everyday ease. From breezy casuals to polished essentials — Comfy Way is where style meets serenity.
+    </p>
+    <div class="hero-btns">
+      <a href="#featured" class="btn-primary">Explore Collection</a>
+      <a href="#categories" class="btn-outline">Browse Categories</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-grid">
+      <div class="hero-img-block">
+        <div class="img-placeholder"><span class="img-icon">👗</span><span class="img-label">New Season</span></div>
+      </div>
+      <div class="hero-img-block">
+        <div class="img-placeholder"><span class="img-icon">🧥</span><span class="img-label">Outerwear</span></div>
+      </div>
+      <div class="hero-img-block">
+        <div class="img-placeholder"><span class="img-icon">👕</span><span class="img-label">Essentials</span></div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">500+</div>
+      <div class="hero-badge-text">Happy Customers</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- two copies for seamless loop -->
+    <div class="marquee-item">Comfy Casuals <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Free Shipping <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Ethically Made <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">New Arrivals <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Premium Quality <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Easy Returns <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Comfy Casuals <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Free Shipping <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Ethically Made <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">New Arrivals <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Premium Quality <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Easy Returns <span class="marquee-dot">✦</span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">Browse by Style</div>
+    <h2 class="section-title">Shop by Category</h2>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal">
+      <div class="cat-img"><div class="cat-placeholder">👗</div></div>
+      <div class="cat-info">
+        <div class="cat-name">Women's Wear</div>
+        <div class="cat-count">120+ Styles</div>
+      </div>
+      <div class="cat-overlay"><button class="cat-btn">Shop Now</button></div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-img"><div class="cat-placeholder">👕</div></div>
+      <div class="cat-info">
+        <div class="cat-name">Men's Wear</div>
+        <div class="cat-count">95+ Styles</div>
+      </div>
+      <div class="cat-overlay"><button class="cat-btn">Shop Now</button></div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-img"><div class="cat-placeholder">🧢</div></div>
+      <div class="cat-info">
+        <div class="cat-name">Accessories</div>
+        <div class="cat-count">60+ Items</div>
+      </div>
+      <div class="cat-overlay"><button class="cat-btn">Shop Now</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="featured" class="featured-section">
+  <div class="section-header reveal">
+    <div class="section-tag">Freshly In</div>
+    <h2 class="section-title">New Arrivals</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="cat-placeholder">🧣</div>
+        <span class="product-tag">New</span>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Linen Ease Dress</div>
+        <div class="product-cat">Women's Wear</div>
+        <div class="product-price"><s>₹1,800</s> ₹1,299</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="cat-placeholder">🧥</div>
+        <span class="product-tag">Bestseller</span>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Urban Comfort Hoodie</div>
+        <div class="product-cat">Men's Wear</div>
+        <div class="product-price">₹1,499</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="cat-placeholder">👗</div>
+        <span class="product-tag">Sale</span>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Breezy Wrap Blouse</div>
+        <div class="product-cat">Women's Wear</div>
+        <div class="product-price"><s>₹999</s> ₹749</div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="cat-placeholder">👖</div>
+        <button class="product-quick">Quick Add</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Soft-Stretch Chinos</div>
+        <div class="product-cat">Men's Wear</div>
+        <div class="product-price">₹1,199</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="why-section">
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="why-visual-bg">🌿</div>
+      <div class="why-stat-card">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Avg. Rating</div>
+      </div>
+      <div class="why-stat-card">
+        <div class="stat-num">2k+</div>
+        <div class="stat-label">Orders Shipped</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">Why Comfy Way</div>
+      <h2 class="section-title">Crafted With Care,<br/>Worn with Joy</h2>
+      <div class="why-features">
+        <div class="why-feature">
+          <div class="why-icon">🌾</div>
+          <div>
+            <div class="why-feat-title">Natural Fabrics</div>
+            <div class="why-feat-desc">We use breathable, skin-friendly materials — cotton, linen, and soft blends that feel as good as they look.</div>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-icon">🚚</div>
+          <div>
+            <div class="why-feat-title">Fast & Free Shipping</div>
+            <div class="why-feat-desc">Delivered to your door pan-India within 4–6 business days, completely free on orders above ₹999.</div>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-icon">↩️</div>
+          <div>
+            <div class="why-feat-title">Hassle-Free Returns</div>
+            <div class="why-feat-desc">Not in love? Return or exchange within 15 days — no questions asked, no stress.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">What People Say</div>
+    <h2 class="section-title" style="color:var(--cream)">Loved by Real Customers</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The fabric is so soft and the fit is perfect. I ordered the linen dress and I've worn it three times already this week!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">😊</div>
+        <div>
+          <div class="reviewer-name">Priya Sharma</div>
+          <div class="reviewer-loc">Mumbai, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Super fast shipping and the hoodie quality is amazing. Comfy Way has become my go-to for casual wear. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🙂</div>
+        <div>
+          <div class="reviewer-name">Arjun Mehta</div>
+          <div class="reviewer-loc">Ahmedabad, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Bought two blouses and they are gorgeous. Great packaging too — felt like opening a gift. Will definitely be ordering more!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🤗</div>
+        <div>
+          <div class="reviewer-name">Neha Gupta</div>
+          <div class="reviewer-loc">Delhi, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="contact" class="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="section-tag">Stay in the Loop</div>
+    <h2 class="newsletter-title">Get Early Access & Exclusive Offers</h2>
+    <p class="newsletter-sub">Join our community and be the first to know about new arrivals, exclusive deals, and style tips.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Your email address" />
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Comfy<span>Way</span>.store</div>
+      <p class="footer-brand-desc">Your destination for comfortable, stylish clothing that moves with your life. Made with love, worn with joy.</p>
+      <div class="footer-social">
+        <button class="social-btn">📸</button>
+        <button class="social-btn">👍</button>
+        <button class="social-btn">🐦</button>
+        <button class="social-btn">📌</button>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">Women's Wear</a></li>
+        <li><a href="#">Men's Wear</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Help</div>
+      <ul class="footer-links">
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Comfy Way Store. All rights reserved.</span>
+    <span class="footer-copy">Made with ❤️ in India</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Newsletter subscribe
+  document.querySelector('.newsletter-btn').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = '🎉 You\'re subscribed!';
+      setTimeout(() => input.placeholder = 'Your email address', 3000);
+    }
+  });
+
+  // Quick add button
+  document.querySelectorAll('.product-quick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.textContent = '✓ Added!';
+      setTimeout(() => btn.textContent = 'Quick Add', 1800);
+    });
+  });
+</script>
+</body>
+</html>
